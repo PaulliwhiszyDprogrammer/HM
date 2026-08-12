@@ -1,0 +1,378 @@
+:root {
+    --ink: #14171A;
+    --paper: #F6F5F1;
+    --panel: #FFFFFF;
+    --signal: #1F9D75;
+    --signal-dark: #187C5D;
+    --signal-light: #E4F5EE;
+    --amber: #E8A33D;
+    --amber-dark: #C6851F;
+    --amber-light: #FBF0DC;
+    --slate: #6B7280;
+    --line: #E4E1D8;
+}
+
+body {
+    background-color: rgb(4, 4, 192);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+}
+
+.cy-font-display, h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.cy-mono, .cy-price-tag, .cy-spec {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Layout texture ---------- */
+.cy-yard-texture {
+    background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+/* ---------- Navbar ---------- */
+.cy-navbar {
+    background-color: rgba(246, 245, 241, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+.cy-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.cy-brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.cy-brand-mark::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--signal);
+}
+.cy-brand-accent { color: var(--signal-dark); }
+.cy-nav-links .nav-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--slate);
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cy-nav-links .nav-link:hover,
+.cy-nav-links .nav-link.active {
+    color: var(--ink);
+    background-color: rgba(228, 225, 216, 0.5);
+}
+.cy-badge {
+    background: var(--signal);
+    color: white;
+    font-size: 0.6rem;
+    position: absolute;
+    top: -2px;
+    right: -8px;
+}
+.cy-avatar-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+}
+.cy-avatar-btn::after { display: none; }
+
+/* ---------- Buttons ---------- */
+.cy-btn-signal {
+    background-color: var(--signal);
+    border-color: var(--signal);
+    color: white;
+    font-weight: 500;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.cy-btn-signal:hover { background-color: var(--signal-dark); border-color: var(--signal-dark); color: white; }
+.cy-btn-ink {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+.cy-btn-ink:hover { background-color: #000; border-color: #000; color: var(--paper); }
+.cy-btn-outline {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: transparent;
+    transition: border-color 0.15s ease;
+}
+.cy-btn-outline:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.cy-hero {
+    border-bottom: 1px solid var(--line);
+    padding: 4.5rem 0 3.5rem;
+}
+.cy-hero h1 {
+    font-weight: 600;
+    font-size: 2.75rem;
+    line-height: 1.1;
+    max-width: 640px;
+}
+.cy-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--signal-dark);
+}
+
+/* ---------- Category chips (filter pills) ---------- */
+.cy-chip-filter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--slate);
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+.cy-chip-filter:hover { border-color: rgba(31, 157, 117, 0.5); color: var(--ink); }
+.cy-chip-filter.active { background: var(--signal); border-color: var(--signal); color: white; }
+
+/* ---------- Product card ---------- */
+.cy-card-link { color: inherit; display: block; }
+.cy-product-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.cy-product-card:hover {
+    border-color: rgba(31, 157, 117, 0.5);
+    box-shadow: 0 8px 20px rgba(20, 23, 26, 0.08);
+    transform: translateY(-2px);
+}
+.cy-card-image {
+    aspect-ratio: 4 / 3;
+    background-color: rgba(228, 225, 216, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+.cy-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.cy-product-card:hover .cy-card-image img { transform: scale(1.05); }
+.cy-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--slate);
+    font-size: 1.75rem;
+}
+.cy-price-tag {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    background: rgba(20, 23, 26, 0.9);
+    color: white;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+}
+.cy-tag {
+    position: absolute;
+    top: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+.cy-tag-featured { left: 0.5rem; background: var(--amber); color: white; }
+.cy-tag-sold { left: 0.5rem; background: var(--ink); color: white; }
+.cy-card-title {
+    font-size: 0.98rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cy-card-meta {
+    font-size: 0.75rem;
+    color: var(--slate);
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+.cy-chip {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    background: rgba(228, 225, 216, 0.6);
+    color: rgba(20, 23, 26, 0.7);
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.68rem;
+}
+.cy-card-location {
+    font-size: 0.75rem;
+    color: var(--slate);
+    margin: 0.5rem 0 0;
+}
+.cy-verified-badge { color: var(--signal-dark); margin-left: 0.25rem; }
+
+/* ---------- Listing detail ---------- */
+.cy-gallery-main {
+    aspect-ratio: 4 / 3;
+    background-color: rgba(228, 225, 216, 0.4);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.cy-gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.cy-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.15s ease;
+}
+.cy-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cy-thumb.active, .cy-thumb:hover { border-color: var(--signal); opacity: 1; }
+
+.cy-detail-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--signal-dark);
+}
+.cy-seller-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus, .form-select:focus {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 0.2rem rgba(31, 157, 117, 0.15);
+}
+.cy-form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--slate);
+}
+
+/* ---------- Image upload preview ---------- */
+.cy-image-drop {
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+.cy-image-drop:hover { border-color: rgba(31, 157, 117, 0.6); }
+.cy-preview-thumb {
+    width: 88px;
+    height: 88px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--line);
+}
+.cy-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cy-preview-remove {
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(20, 23, 26, 0.8);
+    color: white;
+    border: none;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+/* Live listing preview card shown while filling the form */
+.cy-live-preview {
+    position: sticky;
+    top: 90px;
+}
+
+/* ---------- Chat ---------- */
+.cy-chat-window {
+    height: 60vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 0.25rem;
+}
+.cy-msg-row { display: flex; }
+.cy-msg-row.mine { justify-content: flex-end; }
+.cy-msg-bubble {
+    max-width: 72%;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+.cy-msg-row.mine .cy-msg-bubble { background: var(--signal); color: white; border-bottom-right-radius: 3px; }
+.cy-msg-row.theirs .cy-msg-bubble { background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+.cy-msg-time { font-size: 0.65rem; opacity: 0.7; margin-top: 0.25rem; font-family: 'JetBrains Mono', monospace; }
+.cy-conversation-row {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s ease;
+}
+.cy-conversation-row:hover { border-color: rgba(31, 157, 117, 0.5); }
+
+/* ---------- Footer ---------- */
+.cy-footer { border-top: 1px solid var(--line); margin-top: 4rem; }
+
+/* ---------- Misc ---------- */
+.cy-empty-state {
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
